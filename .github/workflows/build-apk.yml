@@ -20,16 +20,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
+      - name: Extract Android Project
+        run: unzip -q Mission_90_Days_Cloud_Build_Project.zip -d extracted
+
       - name: Build APK
+        working-directory: extracted/Mission90Days_Android_Project
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MISSION-90-DAYS-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/Mission90Days_Android_Project/app/build/outputs/apk/debug/app-debug.apk
